@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Partner | Real Estate Advisory</title>
+<style>
+  :root {
+    --navy: #0f2233;
+    --navy-2: #1b3550;
+    --gold: #c9a24b;
+    --gold-dark: #a9822f;
+    --ink: #1d2733;
+    --muted: #5d6b7a;
+    --line: #e3e8ee;
+    --bg: #ffffff;
+    --bg-soft: #f5f7fa;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(15, 34, 51, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 0; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.14em; font-weight: 600;
+    text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px;
+  }
+  h1 { font-size: 52px; line-height: 1.12; font-weight: 700; color: var(--navy); }
+  h2 { font-size: 36px; line-height: 1.2; font-weight: 700; color: var(--navy); }
+  h3 { font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--navy); }
+  p.lead { font-size: 16px; color: var(--muted); max-width: 640px; }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 24px; margin-bottom: 40px; flex-wrap: wrap;
+  }
+  .section-head .intro { max-width: 672px; }
+  .section-head .intro p { margin-top: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 24px; border-radius: 10px; border: 1.5px solid transparent;
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: all .2s ease;
+    font-family: inherit; white-space: nowrap;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy); }
+  .btn-primary:hover { background: var(--gold-dark); color: #fff; }
+  .btn-secondary { background: transparent; border-color: var(--navy); color: var(--navy); }
+  .btn-secondary:hover { background: var(--navy); color: #fff; }
+  .btn-ghost { background: var(--bg-soft); color: var(--navy); height: 40px; padding: 0 16px; font-size: 14px; }
+  .btn-ghost:hover { background: var(--navy); color: #fff; }
+  .icon { width: 20px; height: 20px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-sm { width: 16px; height: 16px; }
+  .icon-xs { width: 14px; height: 14px; }
+
+  /* Photo placeholders (replace with exported images from Figma) */
+  .photo {
+    width: 100%; height: 100%; position: relative;
+    background: linear-gradient(135deg, #3a5a78 0%, #1b3550 60%, #0f2233 100%);
+    overflow: hidden;
+  }
+  .photo.warm { background: linear-gradient(135deg, #b99a6b 0%, #7d6242 60%, #3f3122 100%); }
+  .photo.sage { background: linear-gradient(135deg, #8fa98e 0%, #4f6b4f 60%, #2b3d2b 100%); }
+  .photo.sand { background: linear-gradient(135deg, #e7d6b8 0%, #b89f78 60%, #7c6546 100%); }
+  .photo.slate { background: linear-gradient(135deg, #8a97a6 0%, #4b5868 60%, #252d38 100%); }
+  .photo.teal { background: linear-gradient(135deg, #7fb0ad 0%, #3d7370 60%, #1d3c3a 100%); }
+  .photo.stone { background: linear-gradient(135deg, #c7c2b8 0%, #8c867b 60%, #4d4941 100%); }
+
+  /* HEADER (sticky) */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 var(--line), 0 6px 20px rgba(15, 34, 51, 0.05);
+  }
+  .nav-inner { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 200px; }
+  .brand-mark {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--navy);
+    display: grid; place-items: center; color: var(--gold);
+  }
+  .brand-text strong { display: block; font-size: 16px; color: var(--navy); line-height: 1.2; }
+  .brand-text span { font-size: 12px; color: var(--muted); }
+  .primary-nav { display: flex; align-items: center; gap: 28px; }
+  .primary-nav a, .primary-nav button {
+    background: none; border: 0; font: inherit; color: var(--ink); font-size: 15px; font-weight: 500;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .primary-nav a:hover, .primary-nav button:hover { color: var(--gold-dark); }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .header-right .link-plain { font-size: 15px; font-weight: 500; color: var(--ink); }
+  .wa-btn {
+    width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line);
+    display: grid; place-items: center; color: var(--navy); background: #fff;
+  }
+  .wa-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
+  .menu-toggle { display: none; background: none; border: 0; cursor: pointer; color: var(--navy); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background:
+      linear-gradient(100deg, rgba(15, 34, 51, 0.94) 0%, rgba(15, 34, 51, 0.78) 45%, rgba(15, 34, 51, 0.35) 100%),
+      linear-gradient(135deg, #3a5a78 0%, #1b3550 100%);
+    color: #fff;
+    padding: 120px 0 200px;
+  }
+  .hero .eyebrow { color: var(--gold); }
+  .hero h1 { color: #fff; }
+  .hero p.lead { color: #d3dce6; margin-top: 20px; }
+  .hero-actions { display: flex; gap: 16px; margin-top: 36px; flex-wrap: wrap; }
+  .hero .btn-secondary { color: #fff; border-color: rgba(255,255,255,.7); }
+  .hero .btn-secondary:hover { background: #fff; color: var(--navy); }
+  .hero-tagline { margin-top: 28px; font-size: 14px; color: #aebccb; letter-spacing: .02em; }
+  .hero-content { max-width: 672px; }
+
+  /* PROPERTY SEARCH (overlaps hero) */
+  .search-wrap { position: relative; z-index: 5; margin-top: -130px; }
+  .search-card {
+    background: #fff; border-radius: 18px; box-shadow: var(--shadow);
+    padding: 32px; border: 1px solid var(--line);
+  }
+  .search-card h2 { font-size: 24px; }
+  .search-card .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .search-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr) auto; gap: 16px; margin-top: 24px; align-items: end;
+  }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .select-like, .input-like {
+    height: 46px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+    font-size: 15px; color: var(--ink); width: 100%;
+  }
+  .input-like { gap: 10px; justify-content: flex-start; color: var(--muted); }
+  .input-like input { border: 0; outline: 0; font: inherit; width: 100%; color: var(--ink); background: transparent; }
+  .select-like .icon { color: var(--muted); }
+  .search-btn { height: 46px; padding: 0 24px; }
+
+  /* CATEGORIES */
+  .categories { background: #fff; }
+  .category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .card-tile {
+    border-radius: var(--radius); overflow: hidden; background: #fff;
+    border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card-tile:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15,34,51,.14); }
+  .card-tile .media { height: 216px; }
+  .card-tile .body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .card-tile p { color: var(--muted); font-size: 14px; margin-top: 10px; flex: 1; }
+  .card-tile .more {
+    margin-top: 18px; color: var(--gold-dark); font-weight: 600; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  /* PROPERTY CARDS */
+  .featured { background: var(--bg-soft); }
+  .prop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .prop-card {
+    background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .prop-media { height: 240px; position: relative; }
+  .badge {
+    position: absolute; top: 16px; left: 16px; background: #fff; color: var(--navy);
+    font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .badge.gold { background: var(--gold); }
+  .fav {
+    position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%;
+    background: #fff; border: 0; display: grid; place-items: center; cursor: pointer; color: var(--navy);
+  }
+  .fav:hover { color: var(--gold-dark); }
+  .prop-body { padding: 24px; flex: 1; }
+  .price { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .price strong { font-size: 18px; color: var(--navy); }
+  .prop-body h3 { margin: 14px 0 10px; }
+  .loc { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .specs {
+    margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 13px; color: var(--muted);
+  }
+  .specs span { display: flex; align-items: center; gap: 6px; }
+  .prop-footer { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .prop-footer a {
+    padding: 18px 24px; font-weight: 600; font-size: 14px; color: var(--navy);
+    display: flex; justify-content: center; align-items: center; gap: 6px;
+  }
+  .prop-footer a + a { border-left: 1px solid var(--line); color: var(--gold-dark); }
+  .prop-footer a:hover { background: var(--bg-soft); }
+  .center-cta { display: flex; justify-content: center; margin-top: 48px; }
+
+  /* LOCATIONS */
+  .locations { background: #fff; }
+  .loc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .loc-card {
+    position: relative; border-radius: var(--radius); overflow: hidden; height: 218px;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; color: #fff;
+  }
+  .loc-card::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,34,51,0) 30%, rgba(15,34,51,.85) 100%);
+  }
+  .loc-card > * { position: relative; z-index: 1; }
+  .loc-card h3 { color: #fff; }
+  .loc-card .count { font-size: 14px; color: #dfe7ef; margin-top: 6px; }
+  .loc-card .more { font-size: 14px; color: var(--gold); margin-top: 12px; display: inline-flex; gap: 6px; align-items: center; }
+
+  /* PROJECTS */
+  .projects { background: var(--bg-soft); }
+  .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .project-card {
+    background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .project-media { height: 221px; position: relative; }
+  .project-body { padding: 24px; flex: 1; }
+  .project-body .cat { font-size: 12px; letter-spacing: .12em; font-weight: 600; color: var(--gold-dark); text-transform: uppercase; }
+  .project-body h3 { margin: 10px 0 10px; }
+  .project-body p { color: var(--muted); font-size: 14px; }
+  .project-footer a {
+    display: block; text-align: center; padding: 16px; border-top: 1px solid var(--line);
+    font-weight: 600; font-size: 14px; color: var(--navy);
+  }
+  .project-footer a:hover { background: var(--bg-soft); }
+
+  /* WHY CHOOSE US */
+  .why { background: #fff; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .why-image { border-radius: 18px; overflow: hidden; height: 440px; box-shadow: var(--shadow); }
+  .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; margin-top: 40px; }
+  .feature { display: flex; gap: 16px; }
+  .feature-icon {
+    width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
+    display: grid; place-items: center; color: var(--gold-dark); flex-shrink: 0; background: #fff;
+  }
+  .feature h3 { font-size: 17px; }
+  .feature p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--bg-soft); text-align: center; }
+  .how .intro { margin: 0 auto 56px; max-width: 672px; }
+  .how .intro p { margin-top: 14px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: left; }
+  .step {
+    background: #fff; border-radius: var(--radius); padding: 28px; border: 1px solid var(--line);
+    box-shadow: var(--shadow); position: relative;
+  }
+  .step-top { display: flex; justify-content: space-between; align-items: center; }
+  .step-icon {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--navy); color: var(--gold);
+    display: grid; place-items: center;
+  }
+  .step-num { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .1em; }
+  .step h3 { margin-top: 24px; font-size: 18px; }
+  .step p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: #fff; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testi {
+    background: var(--bg-soft); border-radius: var(--radius); padding: 28px; border: 1px solid var(--line);
+    display: flex; flex-direction: column;
+  }
+  .stars { display: flex; gap: 4px; color: var(--gold); }
+  .stars .icon { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+  .video-btn {
+    background: none; border: 0; color: var(--navy); font: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+  }
+  .testi blockquote { font-size: 15px; color: var(--ink); margin: 18px 0 24px; flex: 1; }
+  .testi .author { display: flex; gap: 14px; align-items: center; border-top: 1px solid var(--line); padding-top: 18px; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+  .author strong { display: block; font-size: 15px; color: var(--navy); }
+  .author span { font-size: 13px; color: var(--muted); }
+
+  /* INSIGHTS */
+  .insights { background: var(--bg-soft); }
+  .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .insight {
+    background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .insight-media { height: 221px; }
+  .insight-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .insight-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+  .tag { background: var(--bg-soft); color: var(--navy); font-weight: 600; padding: 4px 10px; border-radius: 6px; letter-spacing: .04em; text-transform: uppercase; font-size: 11px; }
+  .insight h3 { margin: 16px 0 10px; }
+  .insight p { color: var(--muted); font-size: 14px; flex: 1; }
+  .insight .read { margin-top: 18px; color: var(--gold-dark); font-weight: 600; font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+
+  /* FINAL ENQUIRY */
+  .enquiry { background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 96px 0; }
+  .enquiry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .enquiry .eyebrow { color: var(--gold); }
+  .enquiry h2 { color: #fff; }
+  .enquiry p.lead { color: #cfd9e3; margin-top: 18px; }
+  .enquiry-link {
+    margin-top: 32px; display: inline-flex; align-items: center; gap: 10px; color: var(--gold);
+    font-weight: 600; font-size: 15px; padding: 12px 0;
+  }
+  .enquiry-form {
+    background: #fff; color: var(--ink); border-radius: 18px; padding: 36px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.25);
+  }
+  .enquiry-form h3 { font-size: 22px; margin-bottom: 4px; }
+  .enquiry-form .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .form-grid label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .form-grid input {
+    width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 10px; padding: 0 14px;
+    font: inherit; font-size: 15px; color: var(--ink); outline: none; transition: border-color .2s;
+  }
+  .form-grid input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,75,.2); }
+  .form-grid input:invalid:not(:placeholder-shown) { border-color: #d9534f; }
+  .enquiry-form .btn { width: 100%; margin-top: 24px; height: 50px; }
+  .form-status { margin-top: 16px; font-size: 14px; text-align: center; min-height: 20px; }
+  .form-status.ok { color: #1f7a45; }
+  .form-status.err { color: #b3261e; }
+  .enquiry-form button:disabled { opacity: .6; cursor: not-allowed; }
+
+  /* FOOTER */
+  .site-footer { background: #0b1a27; color: #aebccb; padding: 72px 0 0; }
+  .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 40px; }
+  .site-footer .brand-text strong { color: #fff; }
+  .site-footer .brand-text span { color: #8195a8; }
+  .site-footer .brand-mark { background: #17324b; }
+  .footer-brand p { margin-top: 20px; font-size: 14px; line-height: 1.7; max-width: 300px; }
+  .site-footer h4 { color: #fff; font-size: 16px; margin-bottom: 20px; }
+  .site-footer ul { list-style: none; display: grid; gap: 12px; }
+  .site-footer ul a { font-size: 14px; }
+  .site-footer ul a:hover { color: var(--gold); }
+  .contact-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
+  .contact-list .icon { color: var(--gold); margin-top: 2px; }
+  .socials { display: flex; gap: 12px; margin-top: 24px; }
+  .socials a {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid #22394f;
+    display: grid; place-items: center; color: #cfd9e3;
+  }
+  .socials a:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-bottom {
+    margin-top: 56px; border-top: 1px solid #1d3145; padding: 24px 0;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #8195a8;
+  }
+  .footer-bottom nav { display: flex; gap: 24px; }
+  .footer-bottom a:hover { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .primary-nav { gap: 18px; }
+    .search-grid { grid-template-columns: repeat(3, 1fr); }
+    .search-btn { grid-column: span 3; }
+    .category-grid, .loc-grid, .steps { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 960px) {
+    .primary-nav, .header-right .link-plain { display: none; }
+    .menu-toggle { display: block; }
+    .nav-inner { height: 70px; }
+    .site-header .primary-nav.open {
+      display: flex; flex-direction: column; align-items: flex-start; position: absolute; top: 70px; left: 0; right: 0;
+      background: #fff; padding: 20px 24px; gap: 18px; box-shadow: 0 16px 30px rgba(15,34,51,.1);
+    }
+    h1 { font-size: 40px; }
+    h2 { font-size: 30px; }
+    .prop-grid, .project-grid, .testi-grid, .insight-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid, .enquiry-grid { grid-template-columns: 1fr; gap: 40px; }
+    .why-image { height: 320px; }
+    .hero { padding: 90px 0 180px; }
+  }
+  @media (max-width: 680px) {
+    section { padding: 56px 0; }
+    .container { padding: 0 18px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 26px; }
+    .brand { min-width: 0; }
+    .brand-text span { display: none; }
+    .header-right .btn { display: none; }
+    .search-card { padding: 22px; }
+    .search-grid { grid-template-columns: 1fr 1fr; }
+    .search-btn { grid-column: span 2; }
+    .category-grid, .prop-grid, .loc-grid, .project-grid, .testi-grid, .insight-grid, .steps, .footer-grid { grid-template-columns: 1fr; }
+    .why-features { grid-template-columns: 1fr; }
+    .enquiry-form { padding: 24px; }
+    .footer-bottom { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER (STICKY NAVIGATION) ============ -->
+<header class="site-header" id="top">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="Home">
+      <span class="brand-mark">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>Property Partner</strong>
+        <span>Your Property Search Partner</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+      <a href="#top">Home</a>
+      <button type="button">Buy Property <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button type="button">Rent / Lease <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <a href="#sell">Sell Property</a>
+      <a href="#projects">Projects</a>
+      <a href="#locations">Locations</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="#contact" class="link-plain">Contact</a>
+      <a class="wa-btn" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Contact on WhatsApp">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6L3 21z"/></svg>
+      </a>
+      <a href="#enquiry" class="btn btn-primary">Enquire Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ SECTION 01: HERO BANNER ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">Your Personal Real Estate Partner</div>
+      <h1>Find a Property That Feels Right. At a Price That Feels Right.</h1>
+      <p class="lead">Whether you are buying your first home, selling an existing property, or looking for commercial space, we bring the right people and the right opportunities together.</p>
+      <div class="hero-actions">
+        <a href="#featured" class="btn btn-primary">Explore Properties</a>
+        <a href="#enquiry" class="btn btn-secondary">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6L3 21z"/></svg>
+          Talk to an Advisor
+        </a>
+      </div>
+      <p class="hero-tagline">Your requirements. Your budget. Our guidance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROPERTY SEARCH (overlaps hero) ============ -->
+<div class="container search-wrap">
+  <div class="search-card">
+    <h2>Find Your Property</h2>
+    <p class="sub">Narrow down homes, plots and commercial spaces by what matters to you.</p>
+    <div class="search-grid">
+      <div class="field">
+        <label>I'm Looking To</label>
+        <div class="select-like">Buy
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+      </div>
+      <div class="field">
+        <label>Property Type</label>
+        <div class="select-like">Residential
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+      </div>
+      <div class="field">
+        <label>Preferred Location</label>
+        <div class="input-like">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <input type="text" placeholder="Search location" aria-label="Search location">
+        </div>
+      </div>
+      <div class="field">
+        <label>Budget (Min – Max)</label>
+        <div class="select-like">Any Budget
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+      </div>
+      <div class="field">
+        <label>Bedrooms</label>
+        <div class="select-like">All Sizes
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+      </div>
+      <a href="#featured" class="btn btn-primary search-btn">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Search
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECTION 03: PROPERTY CATEGORIES ============ -->
+<section class="categories">
+  <div class="container">
+    <div class="section-head">
+      <div class="intro">
+        <h2>Real Estate Solutions, All in One Place.</h2>
+        <p class="lead">Whether you're searching for your next property or planning to sell or rent out an existing one, we bring the right people and opportunities together.</p>
+      </div>
+    </div>
+    <div class="category-grid">
+      <a href="#featured" class="card-tile">
+        <div class="media photo"></div>
+        <div class="body">
+          <h3>Buy a Property</h3>
+          <p>Explore homes, plots and commercial spaces that suit your needs and budget.</p>
+          <span class="more">Explore <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a href="#sell" class="card-tile">
+        <div class="media photo warm"></div>
+        <div class="body">
+          <h3>Sell Your Property</h3>
+          <p>Connect with potential buyers and get the right visibility for your property.</p>
+          <span class="more">Explore <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a href="#featured" class="card-tile">
+        <div class="media photo sage"></div>
+        <div class="body">
+          <h3>Rent a Property</h3>
+          <p>Find comfortable homes and suitable rental spaces in your preferred location.</p>
+          <span class="more">Explore <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a href="#featured" class="card-tile">
+        <div class="media photo stone"></div>
+        <div class="body">
+          <h3>Lease a Property</h3>
+          <p>Discover office, retail and commercial spaces for your business.</p>
+          <span class="more">Explore <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 04: FEATURED PROPERTIES ============ -->
+<section class="featured" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <div class="intro">
+        <h2>Featured Properties Handpicked for You.</h2>
+        <p class="lead">A selection of residential homes and plots, chosen for quality, location and value.</p>
+      </div>
+      <button class="btn btn-ghost" type="button">Sort: Latest</button>
+    </div>
+
+    <div class="prop-grid">
+      <article class="prop-card">
+        <div class="prop-media photo">
+          <span class="badge">Ready to Move</span>
+          <button class="fav" aria-label="Save Contemporary 3 BHK Independent Villa to favourites">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          </button>
+        </div>
+        <div class="prop-body">
+          <div class="price"><span>Price on request</span><strong>Villa</strong></div>
+          <h3>Contemporary 3 BHK Independent Villa</h3>
+          <div class="loc"><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Location, City</div>
+          <div class="specs">
+            <span><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M3 12V7h18v5M3 12h18v6H3zM5 18v2M19 18v2"/></svg>3 Beds</span>
+            <span><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6a2 2 0 0 1 4 0"/></svg>3 Baths</span>
+            <span><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>Area</span>
+          </div>
+        </div>
+        <div class="prop-footer">
+          <a href="#enquiry">Enquire</a>
+          <a href="#enquiry">View Details <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="prop-card">
+        <div class="prop-media photo sand">
+          <span class="badge">Ready to Move</span>
+          <button class="fav" aria-label="Save Premium 2 BHK Apartment to favourites">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          </button>
+        </div>
+        <div class="prop-body">
+          <div class="price"><span>Price on request</span><strong>Apartment</strong></div>
+          <h3>Premium 2 BHK Apartment</h3>
+          <div class="loc"><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Location, City</div>
+          <div class="specs">
+            <span><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M3 12V7h18v5M3 12h18v6H3zM5 18v2M19 18v2"/></svg>2 Beds</span>
+            <span><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6a2 2 0 0 1 4 0"/></svg>2 Baths</span>
+            <span><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>Area</span>
+          </div>
+        </div>
+        <div class="prop-footer">
+          <a href="#enquiry">Enquire</a>
+          <a href="#enquiry">View Details <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="prop-card">
+        <div class="prop-media photo teal">
+          <span class="badge">Gated Community</span>
+          <button class="fav" aria-label="Save Residential Plot to favourites">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          </button>
+        </div>
+        <div class="prop-body">
+          <div class="price"><span>Price on request</span><strong>Plot</strong></div>
+          <h3>Gated Residential Plot</h3>
+          <div class="loc"><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Location, City</div>
+          <div class="specs">
+            <span><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>Plot Area</span>
+            <span><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l7-4 7 4v12"/></svg>Road Access</span>
+            <span><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/></svg>Ready</span>
+          </div>
+        </div>
+        <div class="prop-footer">
+          <a href="#enquiry">Enquire</a>
+          <a href="#enquiry">View Details <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="center-cta">
+      <a href="#featured" class="btn btn-secondary">
+        View All Properties
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 05: POPULAR LOCATIONS ============ -->
+<section class="locations" id="locations">
+  <div class="container">
+    <div class="section-head">
+      <div class="intro">
+        <h2>Find Your Place in the Right Neighbourhood.</h2>
+        <p class="lead">Location matters just as much as the property itself. Explore properties in popular residential and commercial destinations.</p>
+      </div>
+    </div>
+    <div class="loc-grid">
+      <a href="#featured" class="loc-card photo">
+        <h3>Location 01</h3>
+        <span class="count">24 Available Properties</span>
+        <span class="more">Explore <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="#featured" class="loc-card photo warm">
+        <h3>Location 02</h3>
+        <span class="count">18 Available Properties</span>
+        <span class="more">Explore <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="#featured" class="loc-card photo sage">
+        <h3>Location 03</h3>
+        <span class="count">15 Available Properties</span>
+        <span class="more">Explore <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="#featured" class="loc-card photo slate">
+        <h3>Location 04</h3>
+        <span class="count">12 Available Properties</span>
+        <span class="more">Explore <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 06: LATEST PROJECTS ============ -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div class="intro">
+        <h2>Discover Projects with Something Special to Offer.</h2>
+        <p class="lead">Take a closer look at residential and commercial developments offering different property choices, amenities and location advantages.</p>
+      </div>
+    </div>
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="project-media photo"><span class="badge">New Launch</span></div>
+        <div class="project-body">
+          <div class="cat">Residential</div>
+          <h3>Sample Project 01</h3>
+          <div class="loc" style="margin-bottom:10px"><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Location, City</div>
+          <p>Thoughtfully planned 2 &amp; 3 BHK residences with landscaped podium gardens and natural cross-ventilation.</p>
+        </div>
+        <div class="project-footer"><a href="#enquiry">View Project →</a></div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-media photo sand"><span class="badge gold">Ongoing</span></div>
+        <div class="project-body">
+          <div class="cat">Commercial &amp; Retail</div>
+          <h3>Sample Project 02</h3>
+          <div class="loc" style="margin-bottom:10px"><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Location, City</div>
+          <p>Modern boutique office suites and ground-level retail spaces positioned along a well-connected urban corridor.</p>
+        </div>
+        <div class="project-footer"><a href="#enquiry">View Project →</a></div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-media photo sage"><span class="badge">Completed</span></div>
+        <div class="project-body">
+          <div class="cat">Residential Enclave</div>
+          <h3>Sample Project 03</h3>
+          <div class="loc" style="margin-bottom:10px"><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Location, City</div>
+          <p>Ready-to-move-in courtyard homes offering immediate possession, established community spaces, and quiet streets.</p>
+        </div>
+        <div class="project-footer"><a href="#enquiry">View Project →</a></div>
+      </article>
+    </div>
+    <div class="center-cta">
+      <a href="#projects" class="btn btn-secondary">View All Projects <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 07: WHY CHOOSE US ============ -->
+<section class="why">
+  <div class="container why-grid">
+    <div class="why-image photo stone" role="img" aria-label="Real estate consultant discussing property options with clients"></div>
+    <div>
+      <div class="eyebrow">Why Choose Us</div>
+      <h2>More Than Property Listings. We're Here to Guide You.</h2>
+      <p class="lead" style="margin-top:18px">Buying or selling a property is an important decision. You deserve someone who understands your requirements, respects your budget and helps you navigate the process with confidence.</p>
+
+      <div class="why-features">
+        <div class="feature">
+          <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div><h3>Transparent Budget Guidance</h3><p>Clear, honest advice on what your budget can realistically secure.</p></div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div>
+          <div><h3>Well-Curated Site Visits</h3><p>Shortlisted properties, scheduled visits and no wasted trips.</p></div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5z"/></svg></div>
+          <div><h3>Clear Communication</h3><p>Regular updates at every step, from first enquiry to final paperwork.</p></div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><h3>Practical Market Insight</h3><p>Local knowledge across residential, commercial and land opportunities.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 08: HOW IT WORKS ============ -->
+<section class="how">
+  <div class="container">
+    <div class="intro">
+      <div class="eyebrow">How It Works</div>
+      <h2>Four Simple Steps to Your Next Property.</h2>
+      <p class="lead">A clear, guided process from your first conversation to the final decision.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-top">
+          <div class="step-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4z"/></svg></div>
+          <span class="step-num">STEP 01</span>
+        </div>
+        <h3>Tell Us What You Need</h3>
+        <p>Share your budget, preferred location and property requirements.</p>
+      </div>
+      <div class="step">
+        <div class="step-top">
+          <div class="step-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <span class="step-num">STEP 02</span>
+        </div>
+        <h3>Explore Suitable Properties</h3>
+        <p>We help identify property options that match your expectations.</p>
+      </div>
+      <div class="step">
+        <div class="step-top">
+          <div class="step-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <span class="step-num">STEP 03</span>
+        </div>
+        <h3>Visit Your Favourite Properties</h3>
+        <p>Schedule site visits and explore the properties in person.</p>
+      </div>
+      <div class="step">
+        <div class="step-top">
+          <div class="step-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <span class="step-num">STEP 04</span>
+        </div>
+        <h3>Move Forward with Confidence</h3>
+        <p>Get assistance coordinating the next steps towards your property decision.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 09: CUSTOMER TESTIMONIALS ============ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <div class="intro">
+        <h2>What Our Clients Say.</h2>
+        <p class="lead">Honest experiences from buyers, sellers, tenants and investors we have worked with.</p>
+      </div>
+      <button class="btn btn-ghost" type="button">Read All Reviews</button>
+    </div>
+
+    <div class="testi-grid">
+      <article class="testi">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+          </div>
+          <button class="video-btn" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3V9z"/></svg>Watch
+          </button>
+        </div>
+        <blockquote>"Placeholder client review highlighting transparent budget guidance, well-curated site visits, and clear communication throughout the home-buying process."</blockquote>
+        <div class="author">
+          <div class="avatar photo slate"></div>
+          <div><strong>Client Name 01</strong><span>Homebuyer</span></div>
+        </div>
+      </article>
+
+      <article class="testi">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+          </div>
+          <button class="video-btn" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3V9z"/></svg>Watch
+          </button>
+        </div>
+        <blockquote>"Placeholder client review describing how shortlisted residential options saved weeks of searching and matched family priorities without sales pressure."</blockquote>
+        <div class="author">
+          <div class="avatar photo sand"></div>
+          <div><strong>Client Name 02</strong><span>Family Buyer</span></div>
+        </div>
+      </article>
+
+      <article class="testi">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+          </div>
+          <button class="video-btn" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3V9z"/></svg>Watch
+          </button>
+        </div>
+        <blockquote>"Placeholder client review noting smooth coordination for a commercial lease space and practical local market insights from the advisory team."</blockquote>
+        <div class="author">
+          <div class="avatar photo teal"></div>
+          <div><strong>Client Name 03</strong><span>Business Tenant</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 10: LATEST REAL ESTATE INSIGHTS ============ -->
+<section class="insights">
+  <div class="container">
+    <div class="section-head">
+      <div class="intro">
+        <h2>A Little More Knowledge Makes a Better Property Decision.</h2>
+        <p class="lead">Stay informed with useful real estate insights, property buying tips, market updates and practical guidance.</p>
+      </div>
+    </div>
+
+    <div class="insight-grid">
+      <article class="insight">
+        <div class="insight-media photo sand"></div>
+        <div class="insight-body">
+          <div class="insight-meta"><span class="tag">Buying Tips</span><span>Guide</span></div>
+          <h3>7 Things to Check Before Buying Your First Home.</h3>
+          <p>A practical checklist covering title clarity, RERA registration, neighbourhood connectivity, and total cost of ownership.</p>
+          <a href="#insights" class="read">Read Article <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="insight">
+        <div class="insight-media photo sage"></div>
+        <div class="insight-body">
+          <div class="insight-meta"><span class="tag">Land</span><span>Guide</span></div>
+          <h3>Is Buying Land a Good Long-Term Investment?</h3>
+          <p>Understand zoning approvals, infrastructure growth corridors, and holding horizons before investing in residential plots.</p>
+          <a href="#insights" class="read">Read Article <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="insight">
+        <div class="insight-media photo slate"></div>
+        <div class="insight-body">
+          <div class="insight-meta"><span class="tag">Market Basics</span><span>Guide</span></div>
+          <h3>Understanding Carpet Area and Built-Up Area.</h3>
+          <p>Learn how usable floor space differs from super built-up area so you can compare apartments fairly on price per sq. ft.</p>
+          <a href="#insights" class="read">Read Article <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <div class="center-cta">
+      <a href="#insights" class="btn btn-secondary">Explore All Insights <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 11: FINAL ENQUIRY BANNER ============ -->
+<section class="enquiry" id="enquiry">
+  <div class="container enquiry-grid">
+    <div>
+      <div class="eyebrow">Personal Consultation</div>
+      <h2>Tell Us What You're Looking For. We'll Help You Find It.</h2>
+      <p class="lead">Have a property in mind but don't know where to begin? Share a few details about your requirements. Our property consultant will get in touch to understand your needs and suggest suitable options.</p>
+      <a class="enquiry-link" href="https://wa.me/" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6L3 21z"/></svg>
+        Chat with us on WhatsApp
+      </a>
+    </div>
+
+    <div class="enquiry-form">
+      <h3>Request a Callback</h3>
+      <p class="sub">We'll reach out within one business day.</p>
+
+      <form id="enquiryForm" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98XXX XXXXX" autocomplete="tel" required>
+          </div>
+          <div>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@domain.com" autocomplete="email" required>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit" id="submitBtn">Submit Enquiry</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ SECTION 12: FOOTER ============ -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>Property Partner</strong>
+            <span>Your Property Search Partner.</span>
+          </span>
+        </div>
+        <p>A personal real estate advisory helping buyers, families, investors, and property owners make clear, confident decisions across residential, commercial, and land opportunities.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#contact">About Us</a></li>
+          <li><a href="#featured">Buy Property</a></li>
+          <li><a href="#featured">Rent / Lease</a></li>
+          <li><a href="#sell">Sell Property</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#locations">Locations</a></li>
+          <li><a href="#enquiry">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Property Categories</h4>
+        <ul>
+          <li><a href="#featured">Apartments</a></li>
+          <li><a href="#featured">Villas</a></li>
+          <li><a href="#featured">Independent Houses</a></li>
+          <li><a href="#featured">Residential Plots</a></li>
+          <li><a href="#featured">Commercial Properties</a></li>
+          <li><a href="#featured">Agricultural Land</a></li>
+          <li><a href="#featured">Office Spaces</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Get In Touch</h4>
+        <ul class="contact-list">
+          <li>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span>Office address, City, State</span>
+          </li>
+          <li>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>
+            <span>+91 98XXX XXXXX</span>
+          </li>
+          <li>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>you@domain.com</span>
+          </li>
+        </ul>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9z"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Property Partner. All rights reserved.</span>
+      <nav>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sitemap</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Mobile menu toggle ----
+  const menuToggle = document.getElementById("menuToggle");
+  const primaryNav = document.getElementById("primaryNav");
+  menuToggle.addEventListener("click", () => {
+    const open = primaryNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  // ---- Enquiry form -> Google Apps Script ----
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyJGbD5yniT9Jlotg-k-7rMskIZKAtVn0JHZTOwHDIyhMCcgNp6SfSM7b8IGbUD6EHG/exec";
+
+  const form = document.getElementById("enquiryForm");
+  const statusEl = document.getElementById("formStatus");
+  const submitBtn = document.getElementById("submitBtn");
+
+  function showSuccess() {
+    statusEl.className = "form-status ok";
+    statusEl.textContent = "Thank you! Our property consultant will contact you shortly.";
+    form.reset();
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Enquiry";
+  }
+
+  function showError() {
+    statusEl.className = "form-status err";
+    statusEl.textContent = "Something went wrong. Please try again in a moment.";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Enquiry";
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !phone || !email) {
+      statusEl.className = "form-status err";
+      statusEl.textContent = "Please fill in your name, email and phone number.";
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    statusEl.textContent = "";
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+</script>
+
+</body>
+</html>
