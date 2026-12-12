@@ -930,25 +930,29 @@
       .then(() => showSuccess())
       .catch(() => showError());
   });
-  // ---- Search bar: send requirements into the enquiry form ----
+  // ---- Send Requirements: open WhatsApp to the company number with the details ----
+  const WA_NUMBER = "919679557266";
   document.getElementById("sSearch").addEventListener("click", () => {
     const v = (id) => document.getElementById(id).value.trim();
-    const looking = v("sLooking"), type = v("sType"), size = v("sSize"), req = v("sReq");
+    const fields = [
+      ["Looking to", v("sLooking")],
+      ["Property type", v("sType")],
+      ["Preferred location", v("sLocation")],
+      ["Budget", v("sBudget")],
+      ["Bedrooms / size", v("sSize")],
+      ["Requirements", v("sReq")]
+    ].filter(([, value]) => value);
 
-    const parts = [];
-    if (looking) parts.push("Looking to: " + looking);
-    if (type) parts.push("Property type: " + type);
-    if (size) parts.push("Size: " + size);
-    if (req) parts.push("Requirements: " + req);
+    if (fields.length === 0) {
+      document.getElementById("sLocation").focus();
+      return;
+    }
 
-    const loc = v("sLocation");
-    const budget = v("sBudget");
-    if (loc) document.getElementById("location").value = loc;
-    if (budget) document.getElementById("budget").value = budget;
-    if (parts.length) document.getElementById("comments").value = parts.join(" | ");
+    const lines = ["Hi CJCORP, I'm looking for a property. My requirements:"];
+    fields.forEach(([label, value]) => lines.push(label + ": " + value));
+    const message = lines.join("\n");
 
-    document.getElementById("enquiry").scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => document.getElementById("name").focus({ preventScroll: true }), 600);
+    window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener");
   });
 </script>
 
