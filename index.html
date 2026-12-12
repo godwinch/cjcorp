@@ -134,7 +134,7 @@
   .search-card h2 { font-size: 24px; }
   .search-card .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
   .search-grid {
-    display: grid; grid-template-columns: repeat(5, 1fr) auto; gap: 16px; margin-top: 24px; align-items: end;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 24px; align-items: end;
   }
   .field label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
   .select-like, .input-like {
@@ -146,6 +146,10 @@
   .input-like input { border: 0; outline: 0; font: inherit; width: 100%; color: var(--ink); background: transparent; }
   .select-like .icon { color: var(--muted); }
   .search-btn { height: 46px; padding: 0 24px; }
+  .search-grid .wide { grid-column: 1 / -1; }
+  .search-grid textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 15px; color: var(--ink); outline: none; resize: vertical; }
+  .search-grid textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,75,.2); }
+  .search-grid input:focus { outline: none; }
 
   /* CATEGORIES */
   .categories { background: #fff; }
@@ -363,7 +367,7 @@
   @media (max-width: 1100px) {
     .primary-nav { gap: 18px; }
     .search-grid { grid-template-columns: repeat(3, 1fr); }
-    .search-btn { grid-column: span 3; }
+    .search-btn { grid-column: 1 / -1; }
     .category-grid, .loc-grid, .steps { grid-template-columns: repeat(2, 1fr); }
     .footer-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -391,8 +395,8 @@
     .brand-text span { display: none; }
     .header-right .btn { display: none; }
     .search-card { padding: 22px; }
-    .search-grid { grid-template-columns: 1fr 1fr; }
-    .search-btn { grid-column: span 2; }
+    .search-grid { grid-template-columns: 1fr; }
+    .search-btn { grid-column: 1 / -1; }
     .category-grid, .prop-grid, .loc-grid, .project-grid, .testi-grid, .insight-grid, .steps, .footer-grid { grid-template-columns: 1fr; }
     .why-features { grid-template-columns: 1fr; }
     .enquiry-form { padding: 24px; }
@@ -420,7 +424,7 @@
     </nav>
 
     <div class="header-right">
-      <a class="wa-btn" href="https://wa.me/919679557266" target="_blank" rel="noopener" aria-label="Contact on WhatsApp">
+      <a class="wa-btn" href="https://wa.me/919679557266?text=Hi%20CJCORP%2C%20I%27d%20like%20to%20know%20more%20about%20your%20properties." target="_blank" rel="noopener" aria-label="Contact on WhatsApp">
         <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6L3 21z"/></svg>
       </a>
       <a href="#enquiry" class="btn btn-primary">Enquire Now</a>
@@ -442,7 +446,7 @@
       <p class="lead">Whether you are buying your first home, selling an existing property, or looking for commercial space, we bring the right people and the right opportunities together.</p>
       <div class="hero-actions">
         <a href="#enquiry" class="btn btn-primary">Explore Properties</a>
-        <a href="#enquiry" class="btn btn-secondary">
+        <a href="https://wa.me/919679557266?text=Hi%20CJCORP%2C%20I%27d%20like%20to%20know%20more%20about%20your%20properties." target="_blank" rel="noopener" class="btn btn-secondary">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6L3 21z"/></svg>
           Talk to an Advisor
         </a>
@@ -459,36 +463,37 @@
     <p class="sub">Narrow down homes, plots and commercial spaces by what matters to you.</p>
     <div class="search-grid">
       <div class="field">
-        <label>I'm Looking To</label>
-        <div class="select-like">Buy
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+        <label for="sLooking">I'm Looking To</label>
+        <div class="input-like"><input id="sLooking" type="text" placeholder="e.g. Buy, Rent, Lease, Sell" autocomplete="off"></div>
       </div>
       <div class="field">
-        <label>Property Type</label>
-        <div class="select-like">Residential
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+        <label for="sType">Property Type</label>
+        <div class="input-like"><input id="sType" type="text" placeholder="e.g. Plot, Villa, Apartment, Shop" autocomplete="off"></div>
       </div>
       <div class="field">
-        <label>Preferred Location</label>
+        <label for="sLocation">Preferred Location</label>
         <div class="input-like">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <input type="text" placeholder="Search location" aria-label="Search location">
+          <input id="sLocation" type="text" placeholder="e.g. Coimbatore, Saravanampatti" autocomplete="off">
         </div>
       </div>
       <div class="field">
-        <label>Budget (Min – Max)</label>
-        <div class="select-like">Any Budget
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+        <label for="sBudget">Budget</label>
+        <div class="input-like"><input id="sBudget" type="text" placeholder="e.g. 50 Lakhs to 75 Lakhs" autocomplete="off"></div>
       </div>
       <div class="field">
-        <label>Bedrooms</label>
-        <div class="select-like">All Sizes
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+        <label for="sSize">Bedrooms / Size</label>
+        <div class="input-like"><input id="sSize" type="text" placeholder="e.g. 2 BHK, 3 cents" autocomplete="off"></div>
       </div>
-      <a href="#enquiry" class="btn btn-primary search-btn">
+      <div class="field wide">
+        <label for="sReq">Your Requirements</label>
+        <textarea id="sReq" rows="3" placeholder="Describe what you need, e.g. near schools, east facing, road access, ready to move"></textarea>
+      </div>
+      <button type="button" class="btn btn-primary search-btn" id="sSearch">
         <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        Search
-      </a>
+        Send Requirements
+      </button>
+    </div>
     </div>
   </div>
 </div>
@@ -751,7 +756,7 @@
       <div class="eyebrow">Personal Consultation</div>
       <h2>Tell Us What You're Looking For. We'll Help You Find It.</h2>
       <p class="lead">Have a property in mind but don't know where to begin? Share a few details about your requirements. Our property consultant will get in touch to understand your needs and suggest suitable options.</p>
-      <a class="enquiry-link" href="https://wa.me/919679557266" target="_blank" rel="noopener">
+      <a class="enquiry-link" href="https://wa.me/919679557266?text=Hi%20CJCORP%2C%20I%27d%20like%20to%20know%20more%20about%20your%20properties." target="_blank" rel="noopener">
         <svg class="icon" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6L3 21z"/></svg>
         Chat with us on WhatsApp
       </a>
@@ -924,6 +929,26 @@
     fetch(url, { method: "GET", mode: "no-cors" })
       .then(() => showSuccess())
       .catch(() => showError());
+  });
+  // ---- Search bar: send requirements into the enquiry form ----
+  document.getElementById("sSearch").addEventListener("click", () => {
+    const v = (id) => document.getElementById(id).value.trim();
+    const looking = v("sLooking"), type = v("sType"), size = v("sSize"), req = v("sReq");
+
+    const parts = [];
+    if (looking) parts.push("Looking to: " + looking);
+    if (type) parts.push("Property type: " + type);
+    if (size) parts.push("Size: " + size);
+    if (req) parts.push("Requirements: " + req);
+
+    const loc = v("sLocation");
+    const budget = v("sBudget");
+    if (loc) document.getElementById("location").value = loc;
+    if (budget) document.getElementById("budget").value = budget;
+    if (parts.length) document.getElementById("comments").value = parts.join(" | ");
+
+    document.getElementById("enquiry").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => document.getElementById("name").focus({ preventScroll: true }), 600);
   });
 </script>
 
