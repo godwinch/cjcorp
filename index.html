@@ -952,6 +952,19 @@
     fields.forEach(([label, value]) => lines.push(label + ": " + value));
     const message = lines.join("\n");
 
+    // Save a copy to the "WhatsApp_enquiry" tab of the sheet (fire and forget)
+    const logParams = new URLSearchParams({
+      source: "whatsapp",
+      looking: v("sLooking"),
+      type: v("sType"),
+      location: v("sLocation"),
+      budget: v("sBudget"),
+      size: v("sSize"),
+      requirements: v("sReq")
+    });
+    fetch(SCRIPT_URL + "?" + logParams, { method: "GET", mode: "no-cors" }).catch(() => {});
+
+    // Open WhatsApp to the company number with the same details
     window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener");
   });
 </script>
